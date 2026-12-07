@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinUtil Application Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="pinned-top">
+    <header class="topbar">
+      <div>
+        <h1>WinUtil Application Manager</h1>
+        <div id="source-note" class="muted"></div>
+      </div>
+      <div class="release-group">
+        <label for="release-select">WinUtil release</label>
+        <select id="release-select"></select>
+        <button id="refresh-btn" class="btn">Refresh</button>
+      </div>
+    </header>
+
+    <section class="toolbar pinned-toolbar">
+      <input id="search" type="search" placeholder="Search applications">
+      <select id="category-filter"><option value="">All categories</option></select>
+      <label class="selected-only"><input id="selected-only" type="checkbox"> Selected only</label>
+      <span id="counts" class="muted"></span>
+      <div class="spacer"></div>
+      <button id="theme-btn" class="btn">Theme</button>
+      <button id="select-shown" class="btn">Select shown</button>
+      <button id="clear-shown" class="btn">Clear shown</button>
+      <button id="clear-all" class="btn">Clear all</button>
+    </section>
+    <div id="sticky-category" class="sticky-category hidden"></div>
+    <section id="theme-panel" class="panel theme-overlay hidden">
+      <div class="toolbar">
+        <strong>Theme colours</strong>
+        <span class="muted">Split: 60% dominant · 30% secondary · 10% accent</span>
+        <div class="spacer"></div>
+        <button id="theme-reset" class="btn">Reset to default</button>
+        <label class="btn" for="theme-import">Import theme</label>
+        <input id="theme-import" type="file" accept=".json,application/json" hidden>
+        <button id="theme-export" class="btn primary">Export theme JSON</button>
+      </div>
+      <div id="theme-fields" class="theme-grid"></div>
+      <div class="ratio-bar" aria-hidden="true"><span class="seg-dominant"></span><span class="seg-secondary"></span><span class="seg-accent"></span></div>
+    </section>
+  </div>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main>
+    <section id="app-list" class="app-list"></section>
+  </main>
+
+  <section id="import-report" class="panel hidden"></section>
+  <section id="export-result" class="panel hidden"></section>
+
+  <footer class="actionbar">
+    <div class="status-area">
+      <span id="dirty-note" class="muted"></span>
+      <span id="status-message" class="status-message hidden"></span>
+    </div>
+    <label class="btn" for="import-file">Import config</label>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+    <button id="export-btn" class="btn">Export config</button>
+    <button id="save-btn" class="btn primary">Save selection</button>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
